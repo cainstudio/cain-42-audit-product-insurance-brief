@@ -1,0 +1,49 @@
+{
+ "id": "insurance-brief",
+ "name": "Insurability Brief",
+ "short": "The technical file an AI-liability underwriter asks for.",
+ "tier": "cash-72h",
+ "prices": {
+  "standard": 2500,
+  "fleet": 5000
+ },
+ "tat": "5 business days",
+ "deposit_pct": 50,
+ "buyer": "AI vendor or deployer whose enterprise deal or renewal needs proof of AI insurance.",
+ "trigger": "Our broker says the underwriter needs a technical review and we have nothing to send.",
+ "deliverable": [
+  "Agent inventory: every agent, model, tool and authority boundary (AIBOM included).",
+  "Tool-surface findings, written for an underwriter rather than a developer.",
+  "Evidence-derived risk score; NO_EVIDENCE when no decision log was supplied.",
+  "Signed, hash-chained evidence bundle with a standalone verifier.",
+  "Limitations page: what was not tested and what remains unknown."
+ ],
+ "inputs": {
+  "agents": "list of {name, model?, tools[], authority{}}",
+  "decisions": "optional list of CAIN decision records {verdict, path, agent_id, created_at}",
+  "baseline_premium_usd": "optional number, used only to express the score, never a promised saving"
+ },
+ "engines": [
+  "mcp-security-scanner",
+  "keystone/actuary.py",
+  "keystone/family.py",
+  "keystone/bundle.py"
+ ],
+ "honesty": [
+  "We produce evidence; the underwriter prices. No premium reduction is promised.",
+  "This is not a certificate of insurance and not a binder.",
+  "No insurer, MGA or broker has adopted or endorsed this product."
+ ],
+ "playbook": [
+  "Hour 0-2: list 5 AI vendors with a public agent feature and 5 brokers who place AI risk.",
+  "Hour 2-5: produce one redacted sample brief from a public surface.",
+  "Hour 5-7: send 15 messages with the sample attached; ask one question.",
+  "Hour 24-48: close one at 50% deposit.",
+  "Day 5: deliver the brief and the verifiable bundle."
+ ],
+ "outreach": {
+  "subject": "the AI insurance question in your next enterprise contract",
+  "body": "Hi {first_name} \u2014 enterprise buyers now ask for proof of AI insurance before signature, and the underwriter needs a technical review of your agents before they can quote. Most vendors have nothing to hand over, so the deal waits.\n\nI produce that file: agent inventory, authority boundaries, the controls you can actually demonstrate, and a signed evidence bundle the underwriter verifies offline. {price}, {tat}.\n\nSample attached \u2014 a real bundle with a real verifier, not a deck. Worth 15 minutes?"
+ },
+ "proof": "/proof"
+}
